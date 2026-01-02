@@ -1,0 +1,28 @@
+# Python
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+
+# Virtual environments
+.venv/
+venv/
+env/
+
+# Environment variables
+.env
+
+# Certificates / keys (VERY IMPORTANT)
+certs/**/*.key.pem
+certs/**/*.csr.pem
+certs/**/*.srl
+
+# Allow public certs if you want
+# certs/**/*.cert.pem
+
+# OS junk
+.DS_Store
+
+# Logs
+*.log
+

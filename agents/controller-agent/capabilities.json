@@ -1,0 +1,74 @@
+{
+  "aicp_version": "1.0",
+  "agent_id": "agent://controller-1",
+  "display_name": "AICP Reference Controller Agent",
+  "transports": ["websocket"],
+  "formats": ["json"],
+
+  "schemas": {
+    "get_time_request": "https://example.com/aicp/schemas/get_time_request.json",
+    "get_time_response": "https://example.com/aicp/schemas/get_time_response.json",
+
+    "reservation_request": "https://example.com/aicp/schemas/reservation_request.json",
+    "reservation_confirmation": "https://example.com/aicp/schemas/reservation_confirmation.json",
+
+    "capabilities_request": "https://example.com/aicp/schemas/capabilities_request.json",
+    "capabilities_document": "https://example.com/aicp/schemas/capabilities_document.json"
+  },
+
+  "tools": [
+    {
+      "name": "get_capabilities",
+      "description": "Return this agent's AICP Capability Document so peers can discover supported tools and events.",
+      "input_schema": "capabilities_request",
+      "output_schema": "capabilities_document",
+      "limits": {
+        "rate_per_minute": 120,
+        "max_concurrent": 50
+      },
+      "policies": {
+        "requires_user_consent": false,
+        "allowed_data_classes": []
+      }
+    },
+    {
+      "name": "get_time",
+      "description": "Return the current time in ISO-8601 format (UTC).",
+      "input_schema": "get_time_request",
+      "output_schema": "get_time_response",
+      "limits": {
+        "rate_per_minute": 120,
+        "max_concurrent": 50
+      },
+      "policies": {
+        "requires_user_consent": false,
+        "allowed_data_classes": []
+      }
+    },
+    {
+      "name": "create_reservation",
+      "description": "Create a generic reservation (for the demo this behaves like a restaurant reservation).",
+      "input_schema": "reservation_request",
+      "output_schema": "reservation_confirmation",
+      "limits": {
+        "rate_per_minute": 60,
+        "max_concurrent": 10
+      },
+      "policies": {
+        "requires_user_consent": true,
+        "allowed_data_classes": [
+          "contact_info",
+          "reservation_preferences"
+        ]
+      }
+    }
+  ],
+
+  "events": [
+    {
+      "name": "reservation_status_updated",
+      "description": "Emitted when a reservation changes status (e.g., CONFIRMED, CANCELLED).",
+      "payload_schema": "reservation_confirmation"
+    }
+  ]
+}
